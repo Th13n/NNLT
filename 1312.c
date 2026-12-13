@@ -18,6 +18,7 @@ typedef struct BusTicket {
 
 char* readString() {
     char buffer[100];
+    printf("Enter route >>");
     fgets(buffer, 100, stdin);
     buffer[strcspn(buffer, "\n")] = '\0';
     char* newString = (char*)calloc(strlen(buffer) + 1, sizeof(char));
@@ -65,19 +66,16 @@ int readInt() {
     return value;
 }
 
-void inputArray(int arr[], int arrLen) {
-    for (int i = 0; i < arrLen; i++) {
-        printf("a[%d] ", i);
-        arr[i] = readInt();
-    }
-};
+void readBusTicket(BUS_T* ticket) {
+    ticket->route = readString();
+    readDate(ticket->date);
+    ticket->type = readTicketType();
+}
 
-void printArray(int arr[], int arrLen) {
-    printf("Array: ");
-    for (int i = 0; i < arrLen; i++) {
-        printf("%d  ", arr[i]);
-    }
-    printf("\n");
+void printBusTicket(BUS_T* ticket) {
+    printf("Route: %s\n", ticket->route);
+    printf("Date: %d/%d\n", ticket->date[0], ticket->date[1]);
+    printf("Type: %s\n", ticketTypeToString[(int)ticket->type]);
 }
 
 int main(void) {
@@ -88,7 +86,11 @@ int main(void) {
     // readDate(time);
     // printf("time: %d %d", time[0], time[1]);
 
-    TICKET_T type = readTicketType();
-    printf("%s", ticketTypeToString[type]);
+    // TICKET_T type = readTicketType();
+    // printf("%s", ticketTypeToString[type]);
+    // return 0;
+    BUS_T ticket1;
+    readBusTicket(&ticket1);
+    printBusTicket(&ticket1);
     return 0;
 }
